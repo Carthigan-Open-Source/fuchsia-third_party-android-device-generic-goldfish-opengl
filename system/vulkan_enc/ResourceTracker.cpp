@@ -1861,7 +1861,7 @@ public:
         if (info.eventHandle != ZX_HANDLE_INVALID) {
             zx_handle_close(info.eventHandle);
         }
-        info.eventHandle = pInfo->handle;
+        info.eventHandle = pInfo->zirconHandle;
         if (info.eventHandle != ZX_HANDLE_INVALID) {
             info.eventKoid = getEventKoid(info.eventHandle);
         }
