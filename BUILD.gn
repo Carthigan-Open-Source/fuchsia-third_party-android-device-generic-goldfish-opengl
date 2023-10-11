@@ -185,9 +185,9 @@ shared_library("libvulkan_goldfish") {
     ]
 
     deps = [
-      "//sdk/fidl/fuchsia.hardware.goldfish:fuchsia.hardware.goldfish_cpp_wire",
-      "//sdk/fidl/fuchsia.logger:fuchsia.logger_cpp_wire",
-      "//sdk/fidl/fuchsia.sysmem:fuchsia.sysmem_cpp_wire",
+      "//sdk/fidl/fuchsia.hardware.goldfish:fuchsia.hardware.goldfish_cpp",
+      "//sdk/fidl/fuchsia.logger:fuchsia.logger_cpp",
+      "//sdk/fidl/fuchsia.sysmem:fuchsia.sysmem_cpp",
       "//src/zircon/lib/zircon",
       "//zircon/system/ulib/async:async-cpp",
       "//zircon/system/ulib/async-loop:async-loop-cpp",
