@@ -35,4 +35,8 @@ inline auto ALIAS_FN(Args&&... args) -> decltype(ORIGINAL_FN(std::forward<Args>(
   return ORIGINAL_FN(std::forward<Args>(args)...); \
 }
 
+// Disabled to fix Fuchsia build with Vulkan 1.3.268
+#undef VK_KHR_video_queue
+#undef VK_KHR_video_decode_queue
+
 #endif
