@@ -134,7 +134,7 @@ magma_status_t MagmaClientContext::get_fd_for_buffer(magma_buffer_t buffer, int*
         return MAGMA_STATUS_INVALID_ARGS;
     }
 
-    // TODO(fxbug.dev/122604): Evaluate deferred guest resource creation.
+    // TODO(fxbug.dev/42073573): Evaluate deferred guest resource creation.
     auto blob = VirtGpuDevice::getInstance(VirtGpuCapset::kCapsetGfxStream)
                     .createBlob({.size = size,
                                  .flags = kBlobFlagMappable | kBlobFlagShareable,
