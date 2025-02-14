@@ -3686,7 +3686,7 @@ void handlemap_VkPhysicalDevicePresentIdFeaturesKHR(VulkanHandleMapping* handlem
 }
 
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void handlemap_VkVideoEncodeInfoKHR(VulkanHandleMapping* handlemap, VkVideoEncodeInfoKHR* toMap) {
     (void)handlemap;
     (void)toMap;
@@ -8927,7 +8927,7 @@ void handlemap_extension_struct(VulkanHandleMapping* handlemap, void* structExte
             break;
         }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
         case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR: {
             handlemap_VkVideoEncodeRateControlInfoKHR(
                 handlemap, reinterpret_cast<VkVideoEncodeRateControlInfoKHR*>(structExtension_out));

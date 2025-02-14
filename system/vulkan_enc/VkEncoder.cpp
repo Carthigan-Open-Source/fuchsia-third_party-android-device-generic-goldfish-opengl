@@ -36325,7 +36325,7 @@ VkResult VkEncoder::vkGetPipelineExecutableInternalRepresentationsKHR(
 #endif
 #ifdef VK_KHR_present_id
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void VkEncoder::vkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer,
                                     const VkVideoEncodeInfoKHR* pEncodeInfo, uint32_t doLock) {
     std::optional<uint32_t> healthMonitorAnnotation_seqno = std::nullopt;

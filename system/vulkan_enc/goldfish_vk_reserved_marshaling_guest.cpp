@@ -8562,7 +8562,7 @@ void reservedmarshal_VkPhysicalDevicePresentIdFeaturesKHR(
 }
 
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void reservedmarshal_VkVideoEncodeInfoKHR(VulkanStreamGuest* vkStream, VkStructureType rootType,
                                           const VkVideoEncodeInfoKHR* forMarshaling,
                                           uint8_t** ptr) {
@@ -18227,7 +18227,7 @@ void reservedmarshal_extension_struct(VulkanStreamGuest* vkStream, VkStructureTy
             break;
         }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
         case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR: {
             reservedmarshal_VkVideoEncodeRateControlInfoKHR(
                 vkStream, rootType,

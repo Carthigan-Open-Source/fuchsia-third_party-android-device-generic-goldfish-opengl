@@ -7210,7 +7210,7 @@ void transform_fromhost_VkPhysicalDevicePresentIdFeaturesKHR(
 }
 
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void transform_tohost_VkVideoEncodeInfoKHR(ResourceTracker* resourceTracker,
                                            VkVideoEncodeInfoKHR* toTransform) {
     (void)resourceTracker;
@@ -16796,7 +16796,7 @@ void transform_tohost_extension_struct(ResourceTracker* resourceTracker,
             break;
         }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
         case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR: {
             transform_tohost_VkVideoEncodeRateControlInfoKHR(
                 resourceTracker,
@@ -19286,7 +19286,7 @@ void transform_fromhost_extension_struct(ResourceTracker* resourceTracker,
             break;
         }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
         case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR: {
             transform_fromhost_VkVideoEncodeRateControlInfoKHR(
                 resourceTracker,

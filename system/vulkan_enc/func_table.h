@@ -198,7 +198,7 @@ namespace goldfish_vk {
 #endif
 #ifdef VK_KHR_present_id
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 #endif
 #ifdef VK_KHR_synchronization2
 #endif

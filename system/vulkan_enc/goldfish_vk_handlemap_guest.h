@@ -1429,7 +1429,7 @@ void handlemap_VkPhysicalDevicePresentIdFeaturesKHR(VulkanHandleMapping* handlem
                                                     VkPhysicalDevicePresentIdFeaturesKHR* toMap);
 
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void handlemap_VkVideoEncodeInfoKHR(VulkanHandleMapping* handlemap, VkVideoEncodeInfoKHR* toMap);
 
 void handlemap_VkVideoEncodeRateControlInfoKHR(VulkanHandleMapping* handlemap,

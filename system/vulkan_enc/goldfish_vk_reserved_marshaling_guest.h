@@ -1861,7 +1861,7 @@ void reservedmarshal_VkPhysicalDevicePresentIdFeaturesKHR(
     const VkPhysicalDevicePresentIdFeaturesKHR* forMarshaling, uint8_t** ptr);
 
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void reservedmarshal_VkVideoEncodeInfoKHR(VulkanStreamGuest* vkStream, VkStructureType rootType,
                                           const VkVideoEncodeInfoKHR* forMarshaling, uint8_t** ptr);
 

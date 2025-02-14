@@ -4118,7 +4118,7 @@ static VkResult dynCheck_entry_vkGetPipelineExecutableInternalRepresentationsKHR
 #endif
 #ifdef VK_KHR_present_id
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 static void entry_vkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer,
                                       const VkVideoEncodeInfoKHR* pEncodeInfo) {
     AEMU_SCOPED_TRACE("vkCmdEncodeVideoKHR");
@@ -10057,7 +10057,7 @@ void* goldfish_vulkan_get_proc_address(const char* name) {
         return nullptr;
     }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
     if (!strcmp(name, "vkCmdEncodeVideoKHR")) {
         return nullptr;
     }
@@ -12045,7 +12045,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
         return (void*)dynCheck_entry_vkGetPipelineExecutableInternalRepresentationsKHR;
     }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
     if (!strcmp(name, "vkCmdEncodeVideoKHR")) {
         // TODO(b/236246382): Check support for device extension;
         return (void*)dynCheck_entry_vkCmdEncodeVideoKHR;
@@ -14288,7 +14288,7 @@ void* goldfish_vulkan_get_device_proc_address(VkDevice device, const char* name)
         return hasExt ? (void*)entry_vkGetPipelineExecutableInternalRepresentationsKHR : nullptr;
     }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
     if (!strcmp(name, "vkCmdEncodeVideoKHR")) {
         bool hasExt = resources->hasDeviceExtension(device, "VK_KHR_video_encode_queue");
         return hasExt ? (void*)entry_vkCmdEncodeVideoKHR : nullptr;

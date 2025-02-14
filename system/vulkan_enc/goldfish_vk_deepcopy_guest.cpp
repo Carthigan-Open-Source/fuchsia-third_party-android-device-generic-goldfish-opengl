@@ -7901,7 +7901,7 @@ void deepcopy_VkPhysicalDevicePresentIdFeaturesKHR(Allocator* alloc, VkStructure
 }
 
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void deepcopy_VkVideoEncodeInfoKHR(Allocator* alloc, VkStructureType rootType,
                                    const VkVideoEncodeInfoKHR* from, VkVideoEncodeInfoKHR* to) {
     (void)alloc;
@@ -18804,7 +18804,7 @@ void deepcopy_extension_struct(Allocator* alloc, VkStructureType rootType,
             break;
         }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
         case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR: {
             deepcopy_VkVideoEncodeRateControlInfoKHR(
                 alloc, rootType,

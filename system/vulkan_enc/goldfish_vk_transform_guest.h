@@ -2874,7 +2874,7 @@ void transform_fromhost_VkPhysicalDevicePresentIdFeaturesKHR(
     ResourceTracker* resourceTracker, VkPhysicalDevicePresentIdFeaturesKHR* toTransform);
 
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void transform_tohost_VkVideoEncodeInfoKHR(ResourceTracker* resourceTracker,
                                            VkVideoEncodeInfoKHR* toTransform);
 

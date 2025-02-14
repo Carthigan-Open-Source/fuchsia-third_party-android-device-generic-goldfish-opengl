@@ -12610,7 +12610,7 @@ void unmarshal_VkPhysicalDevicePresentIdFeaturesKHR(
 }
 
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void marshal_VkVideoEncodeInfoKHR(VulkanStreamGuest* vkStream, VkStructureType rootType,
                                   const VkVideoEncodeInfoKHR* forMarshaling) {
     (void)rootType;
@@ -26945,7 +26945,7 @@ void marshal_extension_struct(VulkanStreamGuest* vkStream, VkStructureType rootT
             break;
         }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
         case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR: {
             marshal_VkVideoEncodeRateControlInfoKHR(
                 vkStream, rootType,
@@ -29641,7 +29641,7 @@ void unmarshal_extension_struct(VulkanStreamGuest* vkStream, VkStructureType roo
             break;
         }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
         case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR: {
             unmarshal_VkVideoEncodeRateControlInfoKHR(
                 vkStream, rootType,
@@ -33588,7 +33588,7 @@ const char* api_opcode_to_string(const uint32_t opcode) {
             return "OP_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT";
         }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
         case OP_vkCmdEncodeVideoKHR: {
             return "OP_vkCmdEncodeVideoKHR";
         }

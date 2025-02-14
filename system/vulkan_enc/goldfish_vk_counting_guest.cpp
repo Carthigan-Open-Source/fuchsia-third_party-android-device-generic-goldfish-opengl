@@ -6806,7 +6806,7 @@ void count_VkPhysicalDevicePresentIdFeaturesKHR(uint32_t featureBits, VkStructur
 }
 
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void count_VkVideoEncodeInfoKHR(uint32_t featureBits, VkStructureType rootType,
                                 const VkVideoEncodeInfoKHR* toCount, size_t* count) {
     (void)featureBits;
@@ -15319,7 +15319,7 @@ void count_extension_struct(uint32_t featureBits, VkStructureType rootType,
             break;
         }
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
         case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR: {
             count_VkVideoEncodeRateControlInfoKHR(
                 featureBits, rootType,

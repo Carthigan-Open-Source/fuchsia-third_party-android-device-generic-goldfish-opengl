@@ -1056,7 +1056,7 @@ class VkEncoder {
 #endif
 #ifdef VK_KHR_present_id
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
     void vkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer, const VkVideoEncodeInfoKHR* pEncodeInfo,
                              uint32_t doLock);
 #endif

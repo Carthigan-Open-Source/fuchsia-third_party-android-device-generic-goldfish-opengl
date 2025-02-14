@@ -1811,7 +1811,7 @@ void deepcopy_VkPhysicalDevicePresentIdFeaturesKHR(Allocator* alloc, VkStructure
                                                    VkPhysicalDevicePresentIdFeaturesKHR* to);
 
 #endif
-#ifdef VK_KHR_video_encode_queue
+#if 0 // def VK_KHR_video_encode_queue
 void deepcopy_VkVideoEncodeInfoKHR(Allocator* alloc, VkStructureType rootType,
                                    const VkVideoEncodeInfoKHR* from, VkVideoEncodeInfoKHR* to);
 
