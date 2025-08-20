@@ -714,12 +714,9 @@ int OpenDevice(const hw_module_t* /*module*/, const char* id, hw_device_t** devi
 class VulkanDevice {
    public:
     VulkanDevice() : mHostSupportsGoldfish(IsAccessible(QEMU_PIPE_PATH)) {
-        InitLogger();
         InitTraceProvider();
         goldfish_vk::ResourceTracker::get();
     }
-
-    static void InitLogger();
 
     static bool IsAccessible(const char* name) {
         zx_handle_t handle = GetConnectToServiceFunction()(name);
@@ -746,19 +743,18 @@ class VulkanDevice {
     const bool mHostSupportsGoldfish;
 };
 
-fbl::NoDestructor<fuchsia_logging::Logger> logger;
+namespace {
 
-void VulkanDevice::InitLogger() {
-    auto logger = fuchsia_logging::Logger::Create(fuchsia_logging::RawLogSettings{
-        .log_sink = GetConnectToServiceFunction()("/svc/fuchsia.logger.LogSink"),
-    });
-    if (logger.is_error()) {
-        return;
-    }
-    *logger = *std::move(logger);
+fuchsia_logging::Logger& GetLogger() {
+    static fbl::NoDestructor<fuchsia_logging::Logger> logger = [] {
+        auto logger = fuchsia_logging::Logger::Create(fuchsia_logging::RawLogSettings{
+            .log_sink = GetConnectToServiceFunction()("/svc/fuchsia.logger.LogSink"),
+        });
+        return logger.is_ok() ? *std::move(logger) : fuchsia_logging::Logger();
+    }();
+    return *logger;
 }
 
-namespace {
 zx_koid_t GetKoid(zx_handle_t handle) {
     zx_info_handle_basic_t info;
     zx_status_t status =
@@ -799,7 +795,8 @@ const char* StripFile(const char* file, FuchsiaLogSeverity severity) {
 
 extern "C" void goldfish_fuchsia_log(int8_t severity, const char* tag, const char* file, int line,
                                      const char* format, va_list va) {
-    if (!logger->IsValid()) {
+    auto& logger = GetLogger();
+    if (!logger.IsValid()) {
         abort();
     }
     fuchsia_logging::LogBuffer buffer;
@@ -829,7 +826,7 @@ extern "C" void goldfish_fuchsia_log(int8_t severity, const char* tag, const cha
     if (tag) {
         buffer.WriteKeyValue("tag", tag);
     }
-    logger->FlushBuffer(buffer);
+    logger.FlushBuffer(buffer);
 }
 }  // namespace
 
