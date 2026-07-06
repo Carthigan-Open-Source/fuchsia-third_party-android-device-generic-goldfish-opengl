@@ -134,30 +134,7 @@ shared_library("libvulkan_goldfish") {
     "PAGE_SIZE=4096",
   ]
 
-  cflags = [ "-Wextra-semi" ]
-
-  cflags_c = [
-    "-Wstrict-prototypes",
-    "-Wno-missing-field-initializers",
-    "-Wno-newline-eof",
-    "-Wno-sign-compare",
-    "-Wno-unused-function",
-    "-Wno-unused-value",
-    "-Wno-unused-variable",
-  ]
-
-  cflags_cc = [
-    "-Wno-conversion",
-    "-Wno-missing-field-initializers",
-    "-Wno-newline-eof",
-    "-Wno-pessimizing-move",
-    "-Wno-sign-compare",
-    "-Wno-unused-function",
-    "-Wno-unused-value",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-parameter",
-    "-Wno-unused-but-set-variable",
-  ]
+  configs += [ ":warnings" ]
 
   ldflags = [ "-static-libstdc++" ]
 
@@ -213,4 +190,34 @@ shared_library("libvulkan_goldfish") {
       "GOLDFISH_ADDRESS_SPACE_DEVICE_NAME=\"/loader-gpu-devices/class/goldfish-address-space/000\"",
     ]
   }
+}
+
+config("warnings") {
+  visibility = [ ":*" ]
+
+  cflags = [ "-Wextra-semi" ]
+
+  cflags_c = [
+    "-Wstrict-prototypes",
+    "-Wno-missing-field-initializers",
+    "-Wno-newline-eof",
+    "-Wno-sign-compare",
+    "-Wno-unused-function",
+    "-Wno-unused-value",
+    "-Wno-unused-variable",
+  ]
+
+  cflags_cc = [
+    "-Wno-conversion",
+    "-Wno-deprecated-declarations",
+    "-Wno-missing-field-initializers",
+    "-Wno-newline-eof",
+    "-Wno-pessimizing-move",
+    "-Wno-sign-compare",
+    "-Wno-unused-function",
+    "-Wno-unused-value",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-parameter",
+    "-Wno-unused-but-set-variable",
+  ]
 }
