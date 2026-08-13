@@ -32,6 +32,7 @@
 #include "VkEncoder.h"
 
 #include <cutils/properties.h>
+#include <log/log.h>
 
 #include <memory>
 #include <optional>
@@ -75,6 +76,34 @@ using android::base::guest::Lock;
     if (goldfish_vk_validateResult != VK_SUCCESS) return;
 
 #ifdef VK_VERSION_1_0
+namespace {
+// Default application info used when the caller leaves pApplicationInfo as
+// nullptr.
+//
+// Backward Compatibility:
+// In Vulkan, pApplicationInfo is optional. However, Fuchsia applications and
+// legacy CTF binaries historically relied on omitting pApplicationInfo while
+// still expecting a working Vulkan 1.1-capable environment.
+//
+// In AEMU, the host-side gfxstream decoder only upgrades the host instance to
+// the host-supported version (Vulkan 1.1+) if pApplicationInfo is non-null. If
+// pApplicationInfo is nullptr, the host driver initializes as Vulkan 1.0,
+// causing physical device enumeration to fail for Fuchsia's Vulkan 1.1 driver
+// stack ("Failed to detect any valid GPUs in the current config").
+//
+// Supplying a default Vulkan 1.1 VkApplicationInfo ensures host-side AEMU
+// properly initializes a Vulkan 1.1+ instance for all legacy and current apps.
+constexpr VkApplicationInfo kDefaultAppInfo = {
+    .sType = VK_STRUCTURE_TYPE_APPLICATION_INFO,
+    .pNext = nullptr,
+    .pApplicationName = nullptr,
+    .applicationVersion = 0,
+    .pEngineName = nullptr,
+    .engineVersion = 0,
+    .apiVersion = VK_API_VERSION_1_1,
+};
+}  // namespace
+
 VkResult VkEncoder::vkCreateInstance(const VkInstanceCreateInfo* pCreateInfo,
                                      const VkAllocationCallbacks* pAllocator, VkInstance* pInstance,
                                      uint32_t doLock) {
@@ -120,6 +149,11 @@ VkResult VkEncoder::vkCreateInstance(const VkInstanceCreateInfo* pCreateInfo,
         local_pCreateInfo = (VkInstanceCreateInfo*)pool->alloc(sizeof(const VkInstanceCreateInfo));
         deepcopy_VkInstanceCreateInfo(pool, VK_STRUCTURE_TYPE_MAX_ENUM, pCreateInfo,
                                       (VkInstanceCreateInfo*)(local_pCreateInfo));
+        if (!local_pCreateInfo->pApplicationInfo) {
+            ALOGW("pApplicationInfo is nullptr in vkCreateInstance; explicitly and silently "
+                  "upgrading Vulkan API level to 1.1 (default is 1.0) for backward compatibility.");
+            local_pCreateInfo->pApplicationInfo = &kDefaultAppInfo;
+        }
     }
     local_pAllocator = nullptr;
     if (pAllocator) {
